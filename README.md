@@ -152,3 +152,9 @@ tests/                      Regression tests
 ## Quick acceptance check
 
 Add an application with only company and role. Refresh; it should still be there, with the application date blank. Add the same company/role again; review the warning. Set a follow-up to today, mark it complete, and check Activity. Export a CSV, re-import it, and confirm an existing ID is skipped unless you explicitly update it. Test the same flow in your Firebase workspace once configured.
+
+## Commercial Licensing
+
+Original proprietary material is reserved to Jason Paul Edwards. Commercial use, redistribution, resale and white-label licensing require prior written authorization and agreed licensing fees, except where existing licenses, applicable law or GitHub terms permit otherwise. Third-party materials retain their respective licenses.
+
+For pricing and licensing inquiries, visit [jasonpauledwards.com](https://jasonpauledwards.com/). See [LICENSE](LICENSE) for applicable terms.
