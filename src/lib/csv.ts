@@ -6,11 +6,12 @@ function unprotect(s:string) { return /^'[=+\-@\t\r']/.test(s) ? s.slice(1) : s;
 function quote(s:string) { return '"'+s.replace(/"/g,'""')+'"'; }
 export function exportCsv(records:Application[]) { return '\ufeff'+[CSV_COLUMNS.join(','),...records.map(a=>CSV_COLUMNS.map(k=>quote(k==='csvEncoding'?'acc-v1':k==='activityHistory'?JSON.stringify(a.activityHistory):protect(String(a[k as keyof Application]??'')))).join(','))].join('\r\n'); }
 export function parseCsv(text:string):string[][] {
+  if(text.length>2*1024*1024)throw new Error('CSV exceeds the 2 Mi-character import limit.');
   const rows:string[][]=[]; let row:string[]=[];let value='';let quoted=false;let closed=false;
   text=text.replace(/^\ufeff/,'');
   for(let i=0;i<text.length;i++) { const c=text[i];
     if(quoted) { if(c==='"') {if(text[i+1]==='"'){value+='"';i++;}else{quoted=false;closed=true;}} else value+=c; continue; }
-    if(c===',' || c==='\r' || c==='\n') { row.push(value);value='';closed=false;if(c!==','){if(c==='\r'&&text[i+1]==='\n')i++; if(row.some(x=>x!==''))rows.push(row);row=[];}continue; }
+    if(c===',' || c==='\r' || c==='\n') { row.push(value);value='';closed=false;if(c!==','){if(c==='\r'&&text[i+1]==='\n')i++; if(row.some(x=>x!=='')){rows.push(row);if(rows.length>501)throw new Error('Import up to 500 applications at a time.');}row=[];}continue; }
     if(c==='"' && !value && !closed) { quoted=true;continue; }
     if(closed || c==='"') throw new Error('Invalid CSV quoting. Export the file as standard CSV and try again.');
     value+=c;
