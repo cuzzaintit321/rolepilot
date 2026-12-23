@@ -2,9 +2,22 @@
 
 # RolePilot
 
+[![Automated checks](https://github.com/cuzzaintit321/rolepilot/actions/workflows/checks.yml/badge.svg)](https://github.com/cuzzaintit321/rolepilot/actions/workflows/checks.yml)
+
 A focused workspace for your next career move. Track job applications, see approaching deadlines, record follow-ups, and keep a complete export of your data.
 
 **Built by Jason Edwards** · React · TypeScript · Vite · Firebase (optional)
+
+## Engineering overview
+
+A local-first application tracker with an optional cloud synchronization boundary. Browser storage, structured CSV interchange, reminder logic and Firebase authentication allow the career workflow to remain usable independently of cloud account configuration.
+
+**Source map**
+
+- [`src`](src) — React and TypeScript application.
+- [`firestore.rules`](firestore.rules) — Cloud access rules.
+- [`start.sh`](start.sh) — Local launcher.
+- [`tests`](tests) — Regression coverage.
 
 ## Start the included app immediately
 
