@@ -17,3 +17,9 @@
 
 /* RolePilot wordmark. */
 .brand .brand-wordmark{font-size:19px;letter-spacing:-.45px;line-height:1.45}.brand .brand-wordmark>span{font-size:8px;letter-spacing:1.25px}.welcome-brand{font-size:19px;letter-spacing:-.45px}
+.skip-link{position:absolute;left:-9999px;top:12px;z-index:200;background:#214b37;color:#f2f7f1;padding:10px 16px;border-radius:8px;font-size:12px;font-weight:600;box-shadow:0 6px 20px #112b2433}
+.skip-link:focus-visible{left:12px}
+summary:focus-visible{outline:3px solid #55a781;outline-offset:3px;border-radius:4px}
+.setup-heading{margin-top:20px}
+.setup-caption{margin-top:12px}
+.change-config-row{margin-top:15px}
