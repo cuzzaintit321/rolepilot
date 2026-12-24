@@ -12,20 +12,26 @@
     "dev": "vite --host 127.0.0.1",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
     "test": "node tests/run.mjs"
   },
   "dependencies": {
-    "firebase": "13.1.0",
+    "firebase": "13.5.1",
     "lucide-react": "1.31.0",
     "react": "19.2.6",
     "react-dom": "19.2.6"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/node": "22.19.19",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.2",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
     "typescript": "5.9.3",
-    "vite": "8.0.13"
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6"
   }
 }
